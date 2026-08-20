@@ -1190,18 +1190,6 @@ class HDTicket(Document):
                 "width": "8rem",
             },
             {
-                "label": "First Response",
-                "type": "Datetime",
-                "key": "response_by",
-                "width": "8rem",
-            },
-            {
-                "label": "Resolution",
-                "type": "Datetime",
-                "key": "resolution_by",
-                "width": "8rem",
-            },
-            {
                 "label": "Assigned To",
                 "type": "MultipleAvatar",
                 "key": "_assign",

@@ -5,7 +5,6 @@
          per-element bottom padding. -->
     <div class="shrink-0 space-y-4 p-4">
       <TicketContact />
-      <TicketSLA />
     </div>
 
     <!-- Scrollable sections: Key Info + Ticket Info + Recent / Similar Tickets -->
@@ -172,7 +171,6 @@ import TicketField from "../TicketField.vue";
 import AssignTo from "./AssignTo.vue";
 import TicketContact from "./TicketContact.vue";
 import TicketFeedback from "./TicketFeedback.vue";
-import TicketSLA from "./TicketSLA.vue";
 
 const ticket = inject(TicketSymbol)!;
 const assignees = inject(AssigneeSymbol)!;

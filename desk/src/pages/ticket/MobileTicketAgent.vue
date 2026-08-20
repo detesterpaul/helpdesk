@@ -103,15 +103,6 @@
                   class="border-b px-6 py-3 text-base text-ink-gray-5"
                   :ticket="ticket.doc"
                 />
-                <!-- SLA Section, hidden when no policy is attached -->
-                <template v-if="ticket.doc?.sla">
-                  <h3 class="px-6 pt-3 text-base-semibold">
-                    {{ __("SLA") }}
-                  </h3>
-                  <div class="px-6 py-3">
-                    <TicketSLA />
-                  </div>
-                </template>
                 <div
                   class="flex items-center border-b px-6 py-3 text-base leading-5"
                 >
@@ -256,7 +247,6 @@ import { TicketAgentActivities } from "@/components/ticket";
 import CustomActions from "@/components/CustomActions.vue";
 import AssignTo from "@/components/ticket-agent/AssignTo.vue";
 import SetContactPhoneModal from "@/components/ticket/SetContactPhoneModal.vue";
-import TicketSLA from "@/components/ticket-agent/TicketSLA.vue";
 import TicketAgentFields from "@/components/ticket/TicketAgentFields.vue";
 import {
   parseField,
