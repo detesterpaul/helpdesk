@@ -1,4 +1,6 @@
 import { createApp, h } from "vue";
+import { dayjs } from "frappe-ui";
+import "dayjs/locale/nl";
 import {
   Badge,
   Button,
@@ -61,6 +63,7 @@ setConfig("fallbackErrorHandler", (error) => {
 });
 
 const pinia = createPinia();
+dayjs.locale("nl");
 const app = createApp(App);
 
 app.use(FrappeUI);

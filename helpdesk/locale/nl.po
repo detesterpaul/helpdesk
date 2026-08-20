@@ -6804,3 +6804,6 @@ msgstr "Team"
 
 msgid "Contact"
 msgstr "Contact"
+
+msgid "Login with LDAP"
+msgstr "Inloggen"
