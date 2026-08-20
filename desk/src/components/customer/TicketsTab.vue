@@ -112,16 +112,6 @@
                 <TicketPriority :priority="ticket.priority" />
               </div>
 
-              <!-- First Response -->
-              <div v-if="!isMobileView" class="text-ink-gray-6">
-                {{ dayjsLocal(ticket.response_by).fromNow() }}
-              </div>
-
-              <!-- Resolution -->
-              <div v-if="!isMobileView" class="text-ink-gray-6">
-                {{ dayjsLocal(ticket.resolution_by).fromNow() }}
-              </div>
-
               <!-- Assigned To -->
               <div
                 v-if="!isMobileView"
@@ -216,18 +206,6 @@ const allColumns: Column[] = [
   { key: "subject", label: __("Subject"), sortable: true },
   { key: "status", label: __("Status"), sortable: true },
   { key: "priority", label: __("Priority"), sortable: true, desktopOnly: true },
-  {
-    key: "response_by",
-    label: __("First Response"),
-    sortable: true,
-    desktopOnly: true,
-  },
-  {
-    key: "resolution_by",
-    label: __("Resolution"),
-    sortable: true,
-    desktopOnly: true,
-  },
   {
     key: "_assign",
     label: __("Assigned To"),

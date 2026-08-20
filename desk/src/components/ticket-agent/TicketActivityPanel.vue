@@ -106,7 +106,7 @@ const tabs: ComputedRef<TabObject[]> = computed(() => {
   }
   _tabs.push({
     name: "analytics",
-    label: "Analytics",
+    label: __("Analytics"),
     icon: LucideChartNoAxesColumn,
   });
   return _tabs;

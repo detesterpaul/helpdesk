@@ -56,7 +56,7 @@
         />
       </svg>
     </span>
-    <span v-if="!iconOnly" class="truncate">{{ priority }}</span>
+    <span v-if="!iconOnly" class="truncate">{{ __(priority) }}</span>
   </span>
 </template>
 

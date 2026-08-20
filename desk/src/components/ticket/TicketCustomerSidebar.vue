@@ -2,7 +2,9 @@
   <div class="flex w-[382px] flex-col border-s gap-4">
     <!-- Ticket ID -->
     <div class="flex items-center justify-between border-b px-5 py-3">
-      <span class="cursor-copy text-lg-semibold">Ticket details</span>
+      <span class="cursor-copy text-lg-semibold">
+        {{ __("Ticket details") }}
+      </span>
     </div>
     <!-- user info and sla info -->
     <div class="flex flex-col gap-4 pt-0 px-5 py-3 border-b">
@@ -35,97 +37,64 @@
           </div>
         </div>
       </div>
+     </div>
 
-      <!-- Ticket Info -->
-      <div
-        class="flex items-center text-base leading-5"
-        v-for="field in ticketBasicInfo"
-      >
-        <span class="w-[126px] text-sm text-ink-gray-5">{{ field.label }}</span>
-        <span
-          class="text-base text-ink-gray-8 flex-1"
-          :class="!field.value && 'text-ink-gray-4'"
-        >
-          {{ field.value || "—" }}
-        </span>
-      </div>
-
-      <!-- sla info -->
-      <div
-        v-for="data in slaData"
-        :key="data.title"
-        class="flex items-center text-base"
-      >
-        <div class="w-[126px] text-ink-gray-5 text-sm">{{ data.title }}</div>
-        <div
-          class="break-words text-base text-ink-gray-8 flex items-center gap-2"
-        >
-          <Tooltip :text="dateFormat(data.value, dateTooltipFormat)">
-            <span class="truncate text-base" :class="data.textColor">
-              {{ __(data.label) }}
-            </span>
-          </Tooltip>
-          <!-- SLA explanation icon -->
-          <Tooltip
-            v-if="
-              dayjs(data.value).diff(dayjs(), 'day', true) > 4 &&
-              data.title === 'Resolution'
-            "
-            :text="
-              __(
-                'This date is calculated based on configured SLAs, working hours, and holidays.'
-              )
-            "
-          >
-            <lucide-circle-question-mark
-              class="h-4 w-4 text-ink-gray-6 cursor-pointer"
-            />
-          </Tooltip>
-        </div>
-      </div>
-    </div>
-    <!-- feedback component -->
-    <TicketFeedback
-      v-if="ticket.data.feedback_rating"
-      class="border-b text-base text-ink-gray-5"
-      :ticket="ticket.data"
-    />
-    <div class="flex flex-col gap-4 pt-0 px-5 py-3 overflow-y-scroll">
-      <div
-        class="flex items-center text-base leading-5"
-        v-for="field in ticketAdditionalInfo"
-        :key="field.fieldname"
-      >
-        <span class="w-[126px] text-sm text-ink-gray-5">{{ field.label }}</span>
-        <span
-          class="text-base text-ink-gray-8 flex-1"
-          :class="!field.value && 'text-ink-gray-4'"
-        >
-          <template
-            v-if="
-              field.value &&
-              (field.fieldtype === 'Date' || field.fieldtype === 'Datetime') &&
-              dayjs(field.value).isValid()
-            "
-          >
-            {{ dateFormat(field.value, dateTooltipFormat) }}
-          </template>
-          <template v-else>
-            {{ field.value || "—" }}
-          </template>
-        </span>
-      </div>
-    </div>
+<div class="flex flex-col gap-4 px-5 py-3 overflow-y-scroll">
+  <!-- Ticket Info -->
+  <div
+    class="grid grid-cols-[110px_1fr] items-center text-base leading-5"
+    v-for="field in ticketBasicInfo"
+    :key="field.label"
+  >
+    <span class="text-sm text-ink-gray-5">
+      {{ field.label }}
+    </span>
+    <span
+      class="text-base text-ink-gray-8"
+      :class="!field.value && 'text-ink-gray-4'"
+    >
+      {{ field.value || "—" }}
+    </span>
   </div>
+
+  <TicketFeedback
+    v-if="ticket.data.feedback_rating"
+    class="border-b text-base text-ink-gray-5"
+    :ticket="ticket.data"
+  />
+
+  <div
+    class="grid grid-cols-[110px_1fr] items-center text-base leading-5"
+    v-for="field in ticketAdditionalInfo"
+    :key="field.fieldname"
+  >
+    <span class="text-sm text-ink-gray-5">
+      {{ field.label }}
+    </span>
+    <span
+      class="text-base text-ink-gray-8"
+      :class="!field.value && 'text-ink-gray-4'"
+    >
+      <template
+        v-if="
+          field.value &&
+          (field.fieldtype === 'Date' || field.fieldtype === 'Datetime') &&
+          dayjs(field.value).isValid()
+        "
+      >
+        {{ dateFormat(field.value, dateTooltipFormat) }}
+      </template>
+
+      <template v-else>
+        {{ field.value || "—" }}
+      </template>
+    </span>
+  </div>
+</div>
+</div>
 </template>
 
 <script setup lang="ts">
-import {
-  slaLabel,
-  slaTextColor,
-  useSLA,
-  type SLAMetric,
-} from "@/composables/useSLA";
 import { ITicket } from "@/pages/ticket/symbols";
 import { Field } from "@/types";
 import { dateFormat, dateTooltipFormat } from "@/utils";
@@ -136,46 +105,14 @@ const emit = defineEmits(["open"]);
 
 const ticket = inject(ITicket);
 
-interface SLARow {
-  title: string;
-  metric: SLAMetric;
-  value: string;
-}
-
-const { firstResponse, resolution } = useSLA(
-  computed(() => ({ doc: ticket.data }))
-);
-
-const slaData = computed(() =>
-  [
-    {
-      title: "First Response",
-      metric: firstResponse.value,
-      value: ticket.data.first_responded_on || ticket.data.response_by,
-    },
-    {
-      title: "Resolution",
-      metric: resolution.value,
-      value: ticket.data.resolution_date || ticket.data.resolution_by,
-    },
-  ]
-    .filter((row): row is SLARow => Boolean(row.metric))
-    .map((row) => ({
-      title: row.title,
-      value: row.value,
-      label: slaLabel(row.metric),
-      textColor: slaTextColor(row.metric),
-    }))
-);
-
 const ticketBasicInfo = computed(() => [
   {
-    label: "Ticket ID",
+    label: __("Ticket ID"),
     value: ticket.data.name,
   },
   {
-    label: "Status",
-    value: ticket.data.status,
+    label: __("Status"),
+    value: __(ticket.data.status),
     bold: true,
   },
 ]);
@@ -184,18 +121,18 @@ const ticketAdditionalInfo = computed(() => {
   const fields = [
     {
       fieldname: "subject",
-      label: "Subject",
+      label: __("Subject"),
       value: ticket.data.subject,
     },
     {
       fieldname: "team",
-      label: "Team",
+      label: __("Team"),
       value: ticket.data.agent_group || "-",
     },
     {
       fieldname: "priority",
-      label: "Priority",
-      value: ticket.data.priority,
+      label: __("Priority"),
+      value: __(ticket.data.priority),
     },
   ];
   const custom_fields = ticket.data.template.fields

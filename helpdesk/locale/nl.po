@@ -6763,3 +6763,44 @@ msgstr ""
 msgid "{} people reacted to your comment"
 msgstr ""
 
+msgid "Analytics"
+msgstr "Analyse"
+
+msgid "via Portal"
+msgstr "via Portaal"
+
+msgid "via Email"
+msgstr "via E-mail"
+
+msgid "Open"
+msgstr "Open"
+
+msgid "Resolved"
+msgstr "Opgelost"
+
+msgid "Closed"
+msgstr "Gesloten"
+
+msgid "Medium"
+msgstr "Gemiddeld"
+
+msgid "High"
+msgstr "Hoog"
+
+msgid "Low"
+msgstr "Laag"
+
+msgid "Urgent"
+msgstr "Urgent"
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Team"
+msgstr "Team"
+
+msgid "Contact"
+msgstr "Contact"
